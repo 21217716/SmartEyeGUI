@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useRoute, useRouter } from 'vue-router'
-import { Bell, User, Shield, Monitor, Rewind, AlertTriangle, BrainCircuit } from 'lucide-vue-next'
+import { Bell, User, Shield, Monitor, Rewind, AlertTriangle, Sun, Moon } from 'lucide-vue-next'
 import { useAppStore } from '../../stores/app'
 import { useClock } from '../../composables/useClock'
 import type { Component } from 'vue'
@@ -15,7 +15,7 @@ const tabs: { key: ViewTab; label: string; path: string; icon: Component }[] = [
   { key: 'live', label: '实时监控', path: '/live', icon: Monitor },
   { key: 'playback', label: '录像回放', path: '/playback', icon: Rewind },
   { key: 'events', label: '事件视图', path: '/events', icon: AlertTriangle },
-  { key: 'ai-config', label: 'AI配置', path: '/ai-config', icon: BrainCircuit },
+
 ]
 
 function switchTab(tab: typeof tabs[number]) {
@@ -59,6 +59,15 @@ function switchTab(tab: typeof tabs[number]) {
       <div class="text-right">
         <div class="text-sm font-mono text-text-main">{{ time }}</div>
         <div class="text-xs font-mono text-text-muted">{{ date }}</div>
+      </div>
+      <div class="relative">
+        <button
+          class="text-text-muted hover:text-text-main cursor-pointer transition-colors"
+          @click="appStore.toggleTheme()"
+        >
+          <Sun v-if="appStore.theme === 'dark'" :size="18" />
+          <Moon v-else :size="18" />
+        </button>
       </div>
       <div class="relative">
         <Bell :size="18" class="text-text-muted hover:text-text-main cursor-pointer transition-colors" />

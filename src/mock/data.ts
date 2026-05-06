@@ -1,4 +1,4 @@
-import type { DeviceNode, AlarmEvent, TimelineSegment, AIModel } from '../types'
+import type { DeviceNode, AlarmEvent, TimelineSegment } from '../types'
 
 export const mockDeviceTree: DeviceNode[] = [
   {
@@ -169,11 +169,3 @@ export const mockTimelineSegments: TimelineSegment[] = [
   { start: 75, end: 100, type: 'normal' },
 ]
 
-export const mockAIModels: AIModel[] = [
-  { id: 'intrusion', name: '陌生人闯入检测', enabled: true },
-  { id: 'fall', name: '跌倒检测', enabled: false },
-  { id: 'mask', name: '未戴口罩检测', enabled: true },
-  { id: 'fire', name: '明火烟雾检测', enabled: false },
-  { id: 'crowd', name: '人员聚集检测', enabled: false },
-  { id: 'leave', name: '离岗检测', enabled: false },
-]

@@ -56,7 +56,7 @@ npx tauri dev
 
 - 新建组件 → 在 `src/components/` 下创建 `.vue` 文件
 - 修改主界面 → 编辑 `src/App.vue`
-- 添加路由 → 需安装 `vue-router`（当前项目尚未配置）
+- 添加路由 → 编辑 `src/router/index.ts`
 
 ### 前后端通信
 

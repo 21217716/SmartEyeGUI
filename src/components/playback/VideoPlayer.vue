@@ -51,7 +51,7 @@ onUnmounted(() => {
 
     <!-- Simulated video feed -->
     <div v-else class="absolute inset-0">
-      <div class="absolute inset-0 bg-gradient-to-br from-[#0a0a0a] via-[#0f1218] to-[#0a0a0a]" />
+      <div class="absolute inset-0 bg-gradient-to-br from-bg-video-from via-bg-video-via to-bg-video-to" />
       <div
         class="absolute inset-0 opacity-[0.03]"
         style="background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(34,211,238,0.15) 2px, rgba(34,211,238,0.15) 4px);"

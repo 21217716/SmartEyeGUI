@@ -53,6 +53,11 @@ function drawCanvas() {
   if (!ctx) return
   ctx.scale(dpr, dpr)
 
+  const cs = getComputedStyle(document.documentElement)
+  const accentCyan = cs.getPropertyValue('--color-accent-cyan').trim()
+  const statusDanger = cs.getPropertyValue('--color-status-danger').trim()
+  const textMain = cs.getPropertyValue('--color-text-main').trim()
+
   const w = rect.width
   const trackH = 28
   const trackY = 4
@@ -72,7 +77,7 @@ function drawCanvas() {
 
     if (x2 < 0 || x1 > w) continue
 
-    ctx.fillStyle = seg.type === 'normal' ? 'rgba(34,211,238,0.35)' : 'rgba(239,68,68,0.45)'
+    ctx.fillStyle = seg.type === 'normal' ? `${accentCyan}59` : `${statusDanger}73`
     ctx.beginPath()
     const radius = 3
     const sx = Math.max(0, x1)
@@ -85,7 +90,7 @@ function drawCanvas() {
 
   // Draw ruler ticks
   const rulerY = trackY + trackH + 4
-  ctx.fillStyle = 'rgba(255,255,255,0.3)'
+  ctx.fillStyle = `${textMain}4d`
   ctx.font = '10px ui-monospace, monospace'
   ctx.textAlign = 'center'
 
@@ -99,7 +104,7 @@ function drawCanvas() {
     const x = (t - startSec) * pxPerSec
     if (x < -20 || x > w + 20) continue
 
-    ctx.strokeStyle = 'rgba(255,255,255,0.12)'
+    ctx.strokeStyle = `${textMain}1f`
     ctx.beginPath()
     ctx.moveTo(x, rulerY)
     ctx.lineTo(x, rulerY + 6)
@@ -112,9 +117,9 @@ function drawCanvas() {
   // Draw cursor
   const cursorX = (props.currentTime - startSec) * pxPerSec
   if (cursorX >= 0 && cursorX <= w) {
-    ctx.shadowColor = 'rgba(255,255,255,0.6)'
+    ctx.shadowColor = `${textMain}99`
     ctx.shadowBlur = 8
-    ctx.strokeStyle = '#ffffff'
+    ctx.strokeStyle = textMain
     ctx.lineWidth = 1.5
     ctx.beginPath()
     ctx.moveTo(cursorX, 0)
@@ -123,7 +128,7 @@ function drawCanvas() {
     ctx.shadowBlur = 0
 
     // Cursor top diamond
-    ctx.fillStyle = '#ffffff'
+    ctx.fillStyle = textMain
     ctx.beginPath()
     ctx.moveTo(cursorX, trackY - 2)
     ctx.lineTo(cursorX + 4, trackY + 3)
@@ -169,7 +174,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="shrink-0 h-[120px] flex flex-col bg-[#0a0c10] border-t border-border-glass/30">
+  <div class="shrink-0 h-[120px] flex flex-col bg-bg-timeline border-t border-border-glass/30">
     <!-- Control bar -->
     <div class="shrink-0 h-10 flex items-center px-3 gap-2 border-b border-white/5">
       <!-- Left: play controls -->

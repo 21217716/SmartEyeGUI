@@ -11,9 +11,30 @@
   --color-status-warning: #fbbf24;
   --color-status-danger: #fb7185;
   --color-border-glass: rgba(255, 255, 255, 0.08);
+  --color-bg-timeline: #0a0c10;
+  --color-bg-video-from: #0a0a0a;
+  --color-bg-video-via: #0f1218;
+  --color-bg-video-to: #0a0a0a;
 
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-mono: 'Roboto Mono', ui-monospace, monospace;
+}
+
+html.light {
+  --color-bg-base: #f1f5f9;
+  --color-bg-panel: rgba(255, 255, 255, 0.85);
+  --color-bg-component: #e2e8f0;
+  --color-text-main: #0f172a;
+  --color-text-muted: #64748b;
+  --color-accent-cyan: #0891b2;
+  --color-status-success: #059669;
+  --color-status-warning: #d97706;
+  --color-status-danger: #e11d48;
+  --color-border-glass: rgba(0, 0, 0, 0.08);
+  --color-bg-timeline: #cbd5e1;
+  --color-bg-video-from: #cbd5e1;
+  --color-bg-video-via: #94a3b8;
+  --color-bg-video-to: #cbd5e1;
 }
 
 html, body, #app {
@@ -42,4 +63,12 @@ html, body, #app {
 
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(148, 163, 184, 0.5);
+}
+
+html.light ::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.3);
+}
+
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.5);
 }

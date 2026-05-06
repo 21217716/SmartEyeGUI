@@ -30,7 +30,7 @@ export interface AlarmEvent {
   severity: 'warning' | 'danger'
 }
 
-export type ViewTab = 'live' | 'playback' | 'events' | 'ai-config'
+export type ViewTab = 'live' | 'playback' | 'events'
 
 export type GridMode = 4 | 6 | 9
 
@@ -46,8 +46,3 @@ export interface TimelineSegment {
   type: 'normal' | 'alarm'
 }
 
-export interface AIModel {
-  id: string
-  name: string
-  enabled: boolean
-}
